@@ -1,0 +1,208 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* ===== Site Propagation node-flow (Screen 7) ===== */
+.oj-viewport { position: relative; width: 100%; height: 100%; overflow: hidden; background:
+  radial-gradient(circle, #E2E8F0 1px, transparent 1px); background-size: 22px 22px; cursor: grab; }
+.oj-viewport.panning { cursor: grabbing; }
+.oj-inner { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+.oj-edges { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; z-index: 0; }
+.oj-edge { fill: none; stroke: #CBD5E1; stroke-width: 1.5; }
+.oj-edge.is-error { stroke: #DC2626; stroke-width: 1.75; stroke-dasharray: 5 5; }
+.oj-edge.is-warning { stroke: #D97706; stroke-width: 1.75; stroke-dasharray: 5 5; }
+.oj-subtree { position: relative; display: flex; flex-direction: column; align-items: center; }
+.oj-children { display: flex; flex-direction: row; align-items: flex-start; gap: 40px; margin-top: 56px; }
+.oj-deps { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 40px; }
+.oj-card.dep-node { background: #F6F9FF; border-color: #DBE7FF; min-width: 148px; }
+.oj-card.dep-node .oj-icon { background: #EEF4FB; color: #2E75B6; }
+.oj-card.dep-node.selected { border-color: #2E75B6; box-shadow: 0 0 0 3px #EEF4FB; }
+.oj-node-actions { margin-top: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid #DBE7FF; background: #F6F9FF; width: 100%; max-width: 240px; box-shadow: 0 2px 8px rgba(46,117,182,.08); }
+.oj-card { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px 14px; min-width: 168px;
+  box-shadow: 0 1px 2px rgba(16,24,40,.05); text-align: left; cursor: pointer; transition: box-shadow .15s, border-color .15s, transform .1s; }
+.oj-card:hover { box-shadow: 0 8px 20px -8px rgba(16,24,40,.25); transform: translateY(-1px); }
+.oj-card.selected { border-color: #2E75B6; box-shadow: 0 0 0 3px #EEF4FB; }
+.oj-icon { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; flex: 0 0 auto; }
+.oj-card-text { display: flex; flex-direction: column; min-width: 0; }
+.oj-card-text strong { font-size: 12.5px; font-weight: 600; color: #1F2937; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.oj-card-text span { font-size: 10.5px; color: #6B7280; line-height: 1.3; }
+/* Badge sits fully outside the card: offset == radius, so it's tangent to the border with zero overlap.
+   It counter-scales against --zoom (set on .oj-inner) so it stays a constant size on screen as you zoom
+   the canvas in/out — the same trick Figma uses to keep comment pins legible at any zoom level. */
+.oj-badge { position: absolute; top: -10px; right: -10px; width: 20px; height: 20px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; background: #fff; border: 1.5px solid #E5E7EB;
+  box-shadow: 0 1px 3px rgba(16,24,40,.15); z-index: 2;
+  transform: scale(calc(1 / var(--zoom, 1))); transform-origin: top right; }
+.oj-badge.badge-error   { background: #FEF2F2; border-color: #F1B5B0; }
+.oj-badge.badge-warning { background: #FFFBEB; border-color: #F5C66B; }
+.oj-badge.badge-success { background: #ECFDF3; border-color: #B5DEC3; }
+.oj-badge.badge-info    { background: #EEF4FB; border-color: #BFDBFE; }
+.oj-badge.badge-neutral { background: #F3F4F6; border-color: #D1D5DB; }
+/* type tones */
+.tone-blue .oj-icon { background:#EFF6FF; color:#1D4ED8; }
+.tone-purple .oj-icon { background:#F3EEFF; color:#6D28D9; }
+.tone-green .oj-icon { background:#ECFDF3; color:#067647; }
+.tone-orange .oj-icon { background:#FEF3E2; color:#B45309; }
+.tone-teal .oj-icon { background:#F0FDFA; color:#0F766E; }
+/* status states override */
+.oj-card.st-done { border-color:#B5DEC3; }
+.oj-card.st-done .oj-icon { background:#ECFDF3; color:#067647; }
+.oj-card.st-running { border-color:#BFDBFE; }
+.oj-card.st-conflict { border-color:#F5C66B; background:#FEFBF3; }
+.oj-card.st-failed { border-color:#F1B5B0; background:#FEF6F5; }
+.oj-card.st-failed .oj-icon { background:#FDECEC; color:#B42318; }
+.oj-card.dimmed { opacity:.45; filter: grayscale(.4); }
+/* shimmer for running */
+.oj-card.st-running { position: relative; overflow: hidden; }
+.oj-card.st-running::after { content:""; position:absolute; inset:0; background:
+  linear-gradient(100deg, transparent 30%, rgba(46,117,182,.12) 50%, transparent 70%);
+  transform: translateX(-100%); animation: oj-shimmer 1.3s infinite; }
+@keyframes oj-shimmer { to { transform: translateX(100%); } }
+
+/* warning / error attention blink on nodes needing review */
+.oj-card.warn-blink { border-color: #F5C66B; animation: oj-warnpulse 1.5s ease-in-out infinite; }
+.oj-card.error-blink { border-color: #F1B5B0; animation: oj-errpulse 1.5s ease-in-out infinite; }
+@keyframes oj-warnpulse { 0%,100% { box-shadow: 0 0 0 0 rgba(217,119,6,0); } 50% { box-shadow: 0 0 0 5px rgba(217,119,6,.28); } }
+@keyframes oj-errpulse  { 0%,100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } 50% { box-shadow: 0 0 0 5px rgba(220,38,38,.30); } }
